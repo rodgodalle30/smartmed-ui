@@ -31,14 +31,14 @@
                   widthClass,
                 ]"
               >
-                <header class="flex min-h-[72px] items-center justify-between gap-4 border-b border-[#2c1e16]/10 bg-[#f2efe9] px-6 py-4">
-                  <DialogTitle class="flex items-center gap-2 text-[1.1rem] font-bold text-[#2c1e16]">
+                <header class="flex min-h-[72px] items-center justify-between gap-4 border-b border-[var(--system-color-border)] bg-[var(--system-color-faint)] px-6 py-4">
+                  <DialogTitle class="flex items-center gap-2 text-[1.1rem] font-bold text-gray-900">
                     <slot name="icon" />
                     {{ title }}
                   </DialogTitle>
                   <button
                     type="button"
-                    class="grid h-8 w-8 place-items-center rounded-full text-[#8c7a6b] transition hover:bg-[#ebe3d5] hover:text-[#2c1e16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a373]"
+                    class="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-[var(--system-color-soft)] hover:text-[var(--system-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--system-color)]"
                     aria-label="Close"
                     title="Close"
                     @click="close"
@@ -53,7 +53,7 @@
                   <slot />
                 </div>
 
-                <footer v-if="$slots.footer" class="border-t border-[#2c1e16]/10 bg-[#f2efe9] px-6 py-4">
+                <footer v-if="$slots.footer" class="border-t border-[var(--system-color-border)] bg-[var(--system-color-faint)] px-6 py-4">
                   <slot name="footer" />
                 </footer>
               </DialogPanel>
