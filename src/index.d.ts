@@ -155,6 +155,16 @@ export const InputError: DefineComponent<{}, {}, any>;
 export const InputLabel: DefineComponent<{}, {}, any>;
 export const MarqueeText: DefineComponent<{}, {}, any>;
 export const Modal: DefineComponent<{}, {}, any>;
+export const FormModal: DefineComponent<
+  {
+    show?: boolean;
+    title: string;
+    maxWidth?: string;
+    closeable?: boolean;
+  },
+  {},
+  any
+>;
 export const PrimaryButton: DefineComponent<{}, {}, any>;
 export const SecondaryButton: DefineComponent<{}, {}, any>;
 export const TextInputBase: DefineComponent<{}, {}, any>;

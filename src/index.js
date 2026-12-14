@@ -49,6 +49,7 @@ export { default as InputError } from "./components/MainComponents/InputError.vu
 export { default as InputLabel } from "./components/MainComponents/InputLabel.vue";
 export { default as MarqueeText } from "./components/MainComponents/MarqueeText.vue";
 export { default as Modal } from "./components/MainComponents/Modal.vue";
+export { default as FormModal } from "./components/MainComponents/FormModal.vue";
 export { default as PrimaryButton } from "./components/MainComponents/PrimaryButton.vue";
 export { default as SecondaryButton } from "./components/MainComponents/SecondaryButton.vue";
 export { default as TextInputBase } from "./components/MainComponents/TextInput.vue";

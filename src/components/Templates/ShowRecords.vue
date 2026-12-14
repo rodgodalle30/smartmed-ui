@@ -34,8 +34,19 @@ import { Listbox, ListboxButton, ListboxLabel, ListboxOption, ListboxOptions } f
 import { CheckIcon, ChevronUpDownIcon } from '@heroicons/vue/20/solid'
 import emitter from "../../eventBus.js";
 
-const selectedrec = ref(10);
-const shownumberofrecords = ref([10,15,20,25,50]);
+const props = defineProps({
+  options: {
+    type: Array,
+    default: () => [10, 15, 20, 25, 50],
+  },
+  initialValue: {
+    type: Number,
+    default: 10,
+  },
+});
+
+const selectedrec = ref(props.initialValue);
+const shownumberofrecords = computed(() => props.options);
 
 const handleSetSelectedRecord = (showrecordval) => {
   selectedrec.value = showrecordval

@@ -81,16 +81,22 @@ const props = defineProps({
 });
 const resolvedTitle = computed(() => props.panel_title || props.panelTitle);
 const open = ref(false);
+const scopedEventName = computed(() =>
+  props.drawer_id ? `openDrawer-${props.drawer_id}` : null,
+);
 
+/** Set the drawer state from generic or instance-scoped events. */
 const handleDrawer = (evt) => {
   open.value = evt;
 };
 
 onMounted(() => {
   emitter.on("openDrawer", handleDrawer);
+  if (scopedEventName.value) emitter.on(scopedEventName.value, handleDrawer);
 });
 
 onUnmounted(() => {
   emitter.off("openDrawer", handleDrawer);
+  if (scopedEventName.value) emitter.off(scopedEventName.value, handleDrawer);
 });
 </script>
