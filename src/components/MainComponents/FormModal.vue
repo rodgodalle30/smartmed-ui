@@ -4,10 +4,10 @@
       <Dialog class="relative z-50" :aria-label="title" @close="close">
         <TransitionChild
           as="template"
-          enter="ease-out duration-300"
+          enter="linear duration-150"
           enter-from="opacity-0"
           enter-to="opacity-100"
-          leave="ease-in duration-200"
+          leave="linear duration-150"
           leave-from="opacity-100"
           leave-to="opacity-0"
         >
@@ -19,11 +19,11 @@
             <TransitionChild
               as="template"
               enter="ease-out duration-300"
-              enter-from="opacity-0 -translate-y-6 sm:scale-95"
-              enter-to="opacity-100 translate-y-0 sm:scale-100"
-              leave="ease-in duration-200"
-              leave-from="opacity-100 translate-y-0 sm:scale-100"
-              leave-to="opacity-0 -translate-y-4 sm:scale-95"
+              enter-from="opacity-0 -translate-y-[50px]"
+              enter-to="opacity-100 translate-y-0"
+              leave="ease-in duration-300"
+              leave-from="opacity-100 translate-y-0"
+              leave-to="opacity-0 -translate-y-[50px]"
             >
               <DialogPanel
                 :class="[
@@ -90,7 +90,7 @@ const widthClass = computed(
       xl: "max-w-xl",
       "2xl": "max-w-2xl",
       "3xl": "max-w-3xl",
-      "4xl": "max-w-4xl",
+      "4xl": "max-w-[800px]",
       "5xl": "max-w-5xl",
     })[props.maxWidth] || "max-w-4xl",
 );
