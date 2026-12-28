@@ -36,17 +36,19 @@
                     <slot name="icon" />
                     {{ title }}
                   </DialogTitle>
-                  <button
-                    type="button"
-                    class="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-[var(--system-color-soft)] hover:text-[var(--system-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--system-color)]"
-                    aria-label="Close"
-                    title="Close"
-                    @click="close"
-                  >
-                    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
-                      <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
-                    </svg>
-                  </button>
+                  <slot name="close" :close="close">
+                    <button
+                      type="button"
+                      class="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-[var(--system-color-soft)] hover:text-[var(--system-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--system-color)]"
+                      aria-label="Close"
+                      title="Close"
+                      @click="close"
+                    >
+                      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+                        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+                      </svg>
+                    </button>
+                  </slot>
                 </header>
 
                 <div class="max-h-[calc(100vh-8rem)] overflow-y-auto">
